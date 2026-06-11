@@ -17,6 +17,7 @@ type PostPageProps = {
 };
 
 export const revalidate = 300;
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   try {
@@ -87,11 +88,19 @@ export default async function PostPage({ params }: PostPageProps) {
       </Link>
       <header>
         <div className="post-meta">
-          <span>{post.type}</span>
           <time dateTime={post.date}>{formatDate(post.date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{post.type}</span>
         </div>
         <h1>{post.title}</h1>
-        <p>{post.summary}</p>
+        {post.summary ? <p>{post.summary}</p> : null}
+        {post.tags.length ? (
+          <ul className="tag-list" aria-label="Tags">
+            {post.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        ) : null}
       </header>
       <div className="post-body">
         {blockError ? <Notice title="Body unavailable" message={blockError} /> : <NotionBlocks blocks={blocks} />}

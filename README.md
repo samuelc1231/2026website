@@ -68,6 +68,14 @@ Create and edit posts in Notion. Set:
 
 The site fetches published posts from Notion server-side. `NOTION_TOKEN` is never exposed to the browser.
 
+## Publishing and Refresh Behavior
+
+This is a Next.js app using server-side Notion fetching with Incremental Static Regeneration (ISR). It is not exported as static HTML, and Notion content is not build-time only.
+
+Homepage recent writing, `/writing`, and `/writing/[slug]` are configured to revalidate every 300 seconds. After you publish or edit a Notion post, the site should refresh from Notion within about 1-5 minutes on the next request. You do not need to commit to Git or redeploy Vercel for normal writing updates.
+
+New published posts can appear on the homepage and Writing page automatically. New post detail pages under `/writing/[slug]` can also be generated after deployment, as long as the Notion page has `Status = Published` and a valid `Slug`.
+
 ## Supported Notion Blocks
 
 The post renderer supports:

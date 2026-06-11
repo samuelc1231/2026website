@@ -24,13 +24,19 @@ export function PostList({ posts }: PostListProps) {
         <article className="post-row" key={post.id}>
           <Link href={`/writing/${post.slug}`}>
             <div className="post-meta">
-              <span>{post.type}</span>
               <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <span aria-hidden="true">·</span>
+              <span>{post.type}</span>
             </div>
-            <div>
-              <h3>{post.title}</h3>
-              <p>{post.summary}</p>
-            </div>
+            <h3>{post.title}</h3>
+            {post.summary ? <p>{post.summary}</p> : null}
+            {post.tags.length ? (
+              <ul className="tag-list" aria-label="Tags">
+                {post.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+            ) : null}
           </Link>
         </article>
       ))}
@@ -44,7 +50,9 @@ export function PostsByType({ posts, type, title }: { posts: PostSummary[]; type
 
   return (
     <section className="section writing-group">
-      <h2>{title}</h2>
+      <h2>
+        {title} <span>({matching.length})</span>
+      </h2>
       <PostList posts={matching} />
     </section>
   );

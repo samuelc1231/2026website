@@ -1,6 +1,7 @@
 import "server-only";
 
 import { Client } from "@notionhq/client";
+import { unstable_cache } from "next/cache";
 import type {
   BlockObjectResponse,
   PageObjectResponse,
@@ -31,6 +32,7 @@ export type RenderableBlock = BlockObjectResponse & {
 const token = process.env.NOTION_TOKEN;
 const databaseId = process.env.NOTION_DATABASE_ID;
 const notion = token ? new Client({ auth: token }) : null;
+export const NOTION_REVALIDATE_SECONDS = 300;
 
 export function getNotionSetupMessage() {
   if (token && databaseId) return null;
@@ -58,7 +60,12 @@ function plainText(richText: RichTextItemResponse[] = []) {
 }
 
 function getProperty(page: PageObjectResponse, name: string) {
-  return page.properties[name];
+  const normalizedName = name.trim().toLowerCase();
+
+  return (
+    page.properties[name] ??
+    Object.entries(page.properties).find(([propertyName]) => propertyName.trim().toLowerCase() === normalizedName)?.[1]
+  );
 }
 
 function getTitle(page: PageObjectResponse) {
@@ -68,12 +75,19 @@ function getTitle(page: PageObjectResponse) {
 
 function getRichText(page: PageObjectResponse, name: string) {
   const property = getProperty(page, name);
-  return property?.type === "rich_text" ? plainText(property.rich_text) : "";
+  if (property?.type === "rich_text") return plainText(property.rich_text);
+  if (property?.type === "title") return plainText(property.title);
+  return "";
 }
 
 function getSelect(page: PageObjectResponse, name: string) {
   const property = getProperty(page, name);
-  return property?.type === "select" ? property.select?.name ?? "" : "";
+  if (property?.type === "select") return property.select?.name ?? "";
+  if (property?.type === "status") return property.status?.name ?? "";
+  if (property?.type === "multi_select") return property.multi_select[0]?.name ?? "";
+  if (property?.type === "rich_text") return plainText(property.rich_text);
+  if (property?.type === "title") return plainText(property.title);
+  return "";
 }
 
 function getStatus(page: PageObjectResponse, name: string) {
@@ -90,7 +104,14 @@ function getDate(page: PageObjectResponse) {
 
 function getTags(page: PageObjectResponse) {
   const property = getProperty(page, "Tags");
-  return property?.type === "multi_select" ? property.multi_select.map((tag) => tag.name) : [];
+  if (property?.type === "multi_select") return property.multi_select.map((tag) => tag.name);
+  if (property?.type === "select") return property.select?.name ? [property.select.name] : [];
+  if (property?.type !== "rich_text") return [];
+
+  return plainText(property.rich_text)
+    .split(",")
+    .map((tag) => tag.trim())
+    .filter(Boolean);
 }
 
 function getUrl(page: PageObjectResponse, name: string) {
@@ -104,7 +125,10 @@ function getCheckbox(page: PageObjectResponse, name: string) {
 }
 
 function normalizeType(value: string): WritingType {
-  if (value === "Build Log" || value === "Note" || value === "Essay") return value;
+  const normalized = value.trim().toLowerCase().replace(/[-_]+/g, " ").replace(/\s+/g, " ");
+  if (normalized === "essay" || normalized === "essays") return "Essay";
+  if (normalized === "build log" || normalized === "build logs" || normalized === "buildlog") return "Build Log";
+  if (normalized === "note" || normalized === "notes") return "Note";
   return "Essay";
 }
 
@@ -138,7 +162,7 @@ function normalizePost(page: PageObjectResponse): PostSummary {
   };
 }
 
-async function queryPublishedPages(slug?: string) {
+async function queryPublishedPagesFromNotion() {
   if (!notion || !databaseId) return [];
 
   const database = await notion.databases.retrieve({ database_id: databaseId });
@@ -158,27 +182,13 @@ async function queryPublishedPages(slug?: string) {
           }
         } as const);
 
-  const filter = slug
-    ? {
-        and: [
-          publishedFilter,
-          {
-            property: "Slug",
-            rich_text: {
-              equals: slug
-            }
-          }
-        ]
-      }
-    : publishedFilter;
-
   const pages: PageObjectResponse[] = [];
   let cursor: string | undefined;
 
   do {
     const response = await notion.databases.query({
       database_id: databaseId,
-      filter,
+      filter: publishedFilter,
       sorts: [
         {
           property: "Date",
@@ -198,16 +208,20 @@ async function queryPublishedPages(slug?: string) {
   return pages;
 }
 
+const getCachedPublishedPages = unstable_cache(queryPublishedPagesFromNotion, ["notion-published-pages"], {
+  revalidate: NOTION_REVALIDATE_SECONDS
+});
+
 export async function getPublishedPosts() {
-  const pages = await queryPublishedPages();
+  const pages = await getCachedPublishedPages();
   return pages.map(normalizePost).sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export async function getPostBySlug(slug: string) {
-  const pages = await queryPublishedPages();
-  const match = pages.find((page) => normalizePost(page).slug === slug);
+  const posts = await getPublishedPosts();
+  const match = posts.find((post) => post.slug === slug);
 
-  return match ? normalizePost(match) : null;
+  return match ?? null;
 }
 
 export async function getPostBlocks(pageId: string): Promise<RenderableBlock[]> {

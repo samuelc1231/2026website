@@ -1,42 +1,83 @@
 # Personal Website
 
-A small static personal site and blog. Posts live in `content/blog` as Markdown files, and the generated site is written to `dist`.
+A minimalist Next.js personal site for writing, projects, and public learning. Writing is sourced from Notion and fetched only on the server.
 
-## Write a Post
+## Local Setup
 
-Create a file like:
-
-```txt
-content/blog/my-new-post.md
-```
-
-Use this format:
-
-```md
----
-title: "My New Post"
-date: "2026-06-11"
-description: "A short preview for the blog index."
-tags: ["ai", "building"]
----
-
-Write the post here.
-```
-
-## Build
+Install dependencies:
 
 ```bash
-npm run build
+npm install
 ```
 
-## Preview
+Create a local environment file:
+
+```bash
+cp .env.local.example .env.local
+```
+
+Run the site:
 
 ```bash
 npm run dev
 ```
 
-Then open `http://localhost:4321`.
+## Notion CMS Setup
 
-## Deploy Tonight
+1. Go to [Notion integrations](https://www.notion.so/my-integrations).
+2. Create a new internal integration.
+3. Copy the integration secret into `.env.local` as `NOTION_TOKEN`.
+4. Open the Notion database you want to use for writing.
+5. Use the database menu to add a connection and share the database with your integration.
+6. Copy the database ID from the database URL and add it to `.env.local` as `NOTION_DATABASE_ID`.
 
-Deploy the `dist` folder to any static host. Netlify, Vercel, Cloudflare Pages, and GitHub Pages will all work.
+Example:
+
+```bash
+NOTION_TOKEN=secret_xxx
+NOTION_DATABASE_ID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+## Required Notion Database Properties
+
+The writing database must include:
+
+| Property | Type | Notes |
+| --- | --- | --- |
+| `Title` | Title | Post title |
+| `Type` | Select | `Essay`, `Build Log`, or `Note` |
+| `Status` | Select | `Draft` or `Published` |
+| `Date` | Date | Used for sorting |
+| `Slug` | Rich text | Used for `/writing/[slug]` |
+| `Summary` | Rich text | Shown on indexes and post pages |
+| `Tags` | Multi-select | Optional |
+| `Canonical URL` | URL | Optional |
+| `Featured` | Checkbox | Optional; normalized for future use |
+
+Only pages with `Status = Published` are shown on the site.
+
+## Writing Workflow
+
+Create and edit posts in Notion. Set:
+
+- `Status` to `Published`
+- `Date` to the publication date
+- `Slug` to a URL-safe value, for example `ai-infrastructure`
+- `Type` to `Essay`, `Build Log`, or `Note`
+- `Summary` to a one-sentence description
+
+The site fetches published posts from Notion server-side. `NOTION_TOKEN` is never exposed to the browser.
+
+## Supported Notion Blocks
+
+The post renderer supports:
+
+- Paragraphs
+- Headings 1, 2, and 3
+- Bulleted and numbered lists
+- Quotes
+- Dividers
+- Images
+- Code blocks
+
+Unsupported block types are skipped gracefully.

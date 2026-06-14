@@ -30,8 +30,8 @@ export default async function HomePage() {
         <p className="intro-copy">{site.intro[1]}</p>
       </section>
 
-      <section className="section latest">
-        <h2>Recent Writing</h2>
+      <section className="section home-section latest">
+        <h2>Writing</h2>
         {setupMessage ? <Notice message={setupMessage} /> : null}
         {error ? <Notice title="Writing unavailable" message={error} /> : null}
         {!setupMessage && !error ? <PostList posts={posts.slice(0, 3)} /> : null}
@@ -40,7 +40,7 @@ export default async function HomePage() {
         </Link>
       </section>
 
-      <section className="section" id="projects">
+      <section className="section home-section home-projects" id="projects">
         <h2>Projects</h2>
         <ProjectList />
         <Link className="text-link" href="/projects">
@@ -48,7 +48,7 @@ export default async function HomePage() {
         </Link>
       </section>
 
-      <section className="section" id="about">
+      <section className="section home-section home-about" id="about">
         <h2>About</h2>
         <p className="about-copy">{site.about}</p>
       </section>

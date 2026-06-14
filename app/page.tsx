@@ -28,6 +28,7 @@ export default async function HomePage() {
       <section className="hero" id="home">
         <p className="lede">{site.intro[0]}</p>
         <p className="intro-copy">{site.intro[1]}</p>
+        <p className="intro-copy">{site.about}</p>
       </section>
 
       <section className="section home-section latest">
@@ -46,11 +47,6 @@ export default async function HomePage() {
         <Link className="text-link" href="/projects">
           All projects
         </Link>
-      </section>
-
-      <section className="section home-section home-about" id="about">
-        <h2>About</h2>
-        <p className="about-copy">{site.about}</p>
       </section>
     </>
   );

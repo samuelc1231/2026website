@@ -72,9 +72,23 @@ The site fetches published posts from Notion server-side. `NOTION_TOKEN` is neve
 
 This is a Next.js app using server-side Notion fetching with Incremental Static Regeneration (ISR). It is not exported as static HTML, and Notion content is not build-time only.
 
-Homepage recent writing, `/writing`, and `/writing/[slug]` are configured to revalidate every 300 seconds. After you publish or edit a Notion post, the site should refresh from Notion within about 1-5 minutes on the next request. You do not need to commit to Git or redeploy Vercel for normal writing updates.
+`/writing` and `/writing/[slug]` are configured to revalidate every 300 seconds. After you publish or edit a Notion post, these pages refresh from Notion on requests after the cache expires. The first request may receive the previous version while regeneration runs. You do not need to commit to Git or redeploy Vercel for normal writing updates.
 
-New published posts can appear on the homepage and Writing page automatically. New post detail pages under `/writing/[slug]` can also be generated after deployment, as long as the Notion page has `Status = Published` and a valid `Slug`.
+New published posts can appear on the Writing page automatically. New post detail pages under `/writing/[slug]` can also be generated after deployment, as long as the Notion page has `Status = Published` and a valid `Slug`. The homepage is a short personal introduction with a local image gallery and does not fetch Notion.
+
+## Homepage Gallery
+
+The homepage combines the selected Personal Letter layout with the original introduction: a Georgia serif role headline and system sans-serif paragraphs, using the intro and biography in `lib/site.ts`. It includes nine imagined garden scenes: three Japanese seasonal gardens, three space gardens, and three gardens with integrated technology.
+
+The gallery supports horizontal scrolling, touch swipes, previous/next buttons, and the arrow, Home, and End keys when focused. It does not autoplay and respects reduced-motion preferences. Images have a fixed 2:1 frame and descriptive alternative text. Only the image counter and arrow buttons appear below the image; there are no visible names or credit lines. Only the first image is prioritized; the rest load lazily through Next.js Image.
+
+Image order and alternative text are in `lib/gardens.ts`. Original generated PNGs and prompts are saved in `design/2026-11-personal/`. WebP assets are in `public/gardens/`. To regenerate optimized web copies after adding originals, run:
+
+```bash
+node scripts/prepare-gallery.mjs
+```
+
+The repository is connected to Vercel. Publish source changes through the GitHub/Vercel deployment workflow; the production site is https://samuelc.xyz. Updating gallery images or layout requires a deployment, while Notion writing updates use ISR.
 
 ## Supported Notion Blocks
 

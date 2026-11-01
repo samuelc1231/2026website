@@ -428,7 +428,214 @@ h3 {
   padding: 38px 0 44px;
 }
 
+.personal-home,
+body:has(.personal-home) .site-header {
+  width: min(680px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+body:has(.personal-home) .site-header {
+  justify-content: flex-start;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  padding: 66px 0 64px;
+  font-size: 1.1rem;
+}
+
+body:has(.personal-home) .site-footer {
+  display: none;
+}
+
+.personal-home {
+  padding-bottom: 48px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.personal-copy {
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.personal-copy p {
+  margin-bottom: 20px;
+}
+
+.personal-headline {
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.28;
+  margin-bottom: 24px;
+}
+
+.personal-copy a,
+.personal-contact a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #b5b5b5;
+  text-underline-offset: 4px;
+}
+
+.personal-copy a:hover,
+.personal-contact a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.personal-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  color: var(--muted);
+  font-size: 1rem;
+  margin: 26px 0 36px;
+}
+
+.garden-gallery {
+  margin: 0;
+}
+
+.garden-track {
+  display: flex;
+  aspect-ratio: 2 / 1;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  background: #f2f3f1;
+}
+
+.garden-track::-webkit-scrollbar {
+  display: none;
+}
+
+.garden-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.garden-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.garden-caption {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 8px;
+  min-height: 52px;
+}
+
+.garden-controls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+}
+
+.garden-count {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.7rem;
+  width: 55px;
+  white-space: nowrap;
+}
+
+.garden-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #444444;
+  cursor: pointer;
+}
+
+.garden-controls button:hover:not(:disabled) {
+  color: var(--ink);
+  background: #f3f3f3;
+}
+
+.garden-controls button:disabled {
+  color: #b5b5b5;
+  cursor: default;
+}
+
+.garden-track:focus-visible,
+.garden-controls button:focus-visible,
+.personal-home a:focus-visible,
+.site-header a:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.personal-colophon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 24px;
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  padding-top: 18px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.personal-colophon > span {
+  color: #404040;
+}
+
+.personal-colophon nav {
+  gap: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 @media (max-width: 620px) {
+  body:has(.personal-home) .site-header {
+    padding: 32px 0 44px;
+  }
+
+  .personal-headline {
+    font-size: 1.65rem;
+  }
+
+  .personal-contact {
+    margin-bottom: 30px;
+  }
+
+  .personal-colophon {
+    margin-top: 28px;
+  }
+
   .site-header {
     padding-bottom: 72px;
   }

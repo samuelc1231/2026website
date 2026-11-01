@@ -1,53 +1,33 @@
 import Link from "next/link";
-import { Notice } from "@/components/Notice";
-import { PostList } from "@/components/PostList";
-import { ProjectList } from "@/components/ProjectList";
-import { getNotionSetupMessage, getPublishedPosts } from "@/lib/notion";
+import { GardenGallery } from "@/components/GardenGallery";
 import { site } from "@/lib/site";
 
-export const revalidate = 300;
-
-async function loadPosts() {
-  try {
-    return { posts: await getPublishedPosts(), error: null };
-  } catch (error) {
-    console.error(error);
-    return {
-      posts: [],
-      error: "Writing could not be loaded from Notion. Check the database sharing, token, and property names."
-    };
-  }
-}
-
-export default async function HomePage() {
-  const setupMessage = getNotionSetupMessage();
-  const { posts, error } = setupMessage ? { posts: [], error: null } : await loadPosts();
-
+export default function HomePage() {
   return (
-    <>
-      <section className="hero" id="home">
-        <p className="lede">{site.intro[0]}</p>
-        <p className="intro-copy">{site.intro[1]}</p>
-        <p className="intro-copy">{site.about}</p>
-      </section>
+    <section className="personal-home" aria-label="About Samuel Cheng">
+      <div className="personal-copy">
+        <h1 className="personal-headline">{site.intro[0]}</h1>
+        <p>{site.intro[1]}</p>
+        <p>{site.about}</p>
+      </div>
 
-      <section className="section home-section latest">
-        <h2>Writing</h2>
-        {setupMessage ? <Notice message={setupMessage} /> : null}
-        {error ? <Notice title="Writing unavailable" message={error} /> : null}
-        {!setupMessage && !error ? <PostList posts={posts.slice(0, 3)} /> : null}
-        <Link className="text-link" href="/writing">
-          All writing
-        </Link>
-      </section>
+      <div className="personal-contact" aria-label="Contact">
+        {site.socials.filter((social) => social.url !== "#").map((social) => (
+          <a key={social.label} href={social.url}>{social.label} <span aria-hidden="true">&#8599;</span></a>
+        ))}
+        <a href={`mailto:${site.email}`}>Email <span aria-hidden="true">&#8599;</span></a>
+      </div>
 
-      <section className="section home-section home-projects" id="projects">
-        <h2>Projects</h2>
-        <ProjectList />
-        <Link className="text-link" href="/projects">
-          All projects
-        </Link>
-      </section>
-    </>
+      <GardenGallery />
+
+      <footer className="personal-colophon">
+        <span>{site.name}</span>
+        <nav aria-label="Footer navigation">
+          <Link href="/writing">Writing</Link>
+          <Link href="/projects">Projects</Link>
+          <a href={`mailto:${site.email}`}>Email</a>
+        </nav>
+      </footer>
+    </section>
   );
 }

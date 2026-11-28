@@ -49,28 +49,10 @@ const studyImages: readonly StudyImage[] = [
     src: "/studies/architecture/otherworlds.webp",
     theme: "Otherworlds",
     alt: "Imagined open pavilion beside an alien garden and still water, beneath a distant ringed planet."
-  },
-  {
-    id: "droid-jungle",
-    src: "/studies/droids/jungle.webp",
-    theme: "Droids",
-    alt: "Concept of a compact tracked exploration droid with a camera head on a fern-lined jungle trail beside a stream."
-  },
-  {
-    id: "droid-space",
-    src: "/studies/droids/space.webp",
-    theme: "Droids",
-    alt: "Concept of a six-wheeled lunar exploration droid with solar panels and a sensor head, with Earth above a rocky valley."
-  },
-  {
-    id: "droid-city",
-    src: "/studies/droids/city.webp",
-    theme: "Droids",
-    alt: "Concept of a compact four-wheeled exploration droid on rain-wet city paving beneath trees and a glass footbridge."
   }
 ];
 
-const collectionThemes = ["Droids", "Gardens", "Orbit", "Ocean", "Desert", "Polar", "Clouds", "Otherworlds", "Technology"];
+const collectionThemes = ["Gardens", "Orbit", "Ocean", "Desert", "Polar", "Clouds", "Otherworlds", "Technology"];
 
 export const studyCollections: readonly StudyCollection[] = collectionThemes.map((theme) => ({
   slug: theme.toLowerCase(),
@@ -85,10 +67,7 @@ const homepageImageIds = new Set([
   "desert",
   "polar",
   "clouds",
-  "otherworlds",
-  "droid-jungle",
-  "droid-space",
-  "droid-city"
+  "otherworlds"
 ]);
 
 export const homepageStudies = studyImages.filter((image) => homepageImageIds.has(image.id));

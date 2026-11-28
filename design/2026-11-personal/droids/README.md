@@ -8,7 +8,7 @@ Generated with the built-in image generation tool on 2026-11-28. These are specu
 - [Lunar rover](space.png): a six-wheeled survey droid in an airless lunar landscape.
 - [Urban surveyor](city.png): a compact wheeled droid in a contemporary city plaza.
 
-Optimized website assets are in `public/studies/droids/`. Run `node scripts/prepare-studies.mjs` to regenerate them.
+This initial set was withdrawn from the website at the owner's request. These originals and prompts are retained as an archive, not as approved website assets. Replacement designs require explicit approval before publication.
 
 ## Prompts
 

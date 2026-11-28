@@ -3,20 +3,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { StudyGenerationMeta } from "@/components/StudyGenerationMeta";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import type { StudyImage } from "@/lib/studies";
 
-export function StudyGallery({ images, label, thumbnails = false, seeAllHref }: {
+export function StudyGallery({ images, label, thumbnails = false, seeAllHref, showGeneration = false }: {
   images: readonly StudyImage[];
   label: string;
   thumbnails?: boolean;
   seeAllHref?: string;
+  showGeneration?: boolean;
 }) {
   const trackId = useId();
   const track = useRef<HTMLDivElement>(null);
   const activeIndex = useRef(0);
   const trackWidth = useRef(0);
   const [active, setActive] = useState(0);
+  const generation = images[active]?.generation;
 
   function goTo(index: number) {
     const element = track.current;
@@ -101,42 +104,45 @@ export function StudyGallery({ images, label, thumbnails = false, seeAllHref }: 
         ))}
       </div>
 
-      <figcaption className="garden-caption">
-        {seeAllHref ? (
-          <Link className="studies-link" href={seeAllHref} aria-label="See all studies">See all</Link>
-        ) : (
-          <span className="study-caption-label">{label}</span>
-        )}
-        <div className="garden-controls">
-          <span
-            className="garden-count"
-            aria-label={`Image ${active + 1} of ${images.length}`}
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            {String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
-          </span>
-          <button
-            type="button"
-            aria-label="Previous image"
-            aria-controls={trackId}
-            title="Previous image"
-            onClick={() => goTo(active - 1)}
-            disabled={active === 0}
-          >
-            <ArrowLeft size={18} strokeWidth={1.5} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            aria-label="Next image"
-            aria-controls={trackId}
-            title="Next image"
-            onClick={() => goTo(active + 1)}
-            disabled={active === images.length - 1}
-          >
-            <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" />
-          </button>
+      <figcaption>
+        <div className="garden-caption">
+          {seeAllHref ? (
+            <Link className="studies-link" href={seeAllHref} aria-label="See all studies">See all</Link>
+          ) : (
+            <span className="study-caption-label">{label}</span>
+          )}
+          <div className="garden-controls">
+            <span
+              className="garden-count"
+              aria-label={`Image ${active + 1} of ${images.length}`}
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              {String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              aria-label="Previous image"
+              aria-controls={trackId}
+              title="Previous image"
+              onClick={() => goTo(active - 1)}
+              disabled={active === 0}
+            >
+              <ArrowLeft size={18} strokeWidth={1.5} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next image"
+              aria-controls={trackId}
+              title="Next image"
+              onClick={() => goTo(active + 1)}
+              disabled={active === images.length - 1}
+            >
+              <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" />
+            </button>
+          </div>
         </div>
+        {showGeneration && generation && <StudyGenerationMeta generation={generation} live />}
       </figcaption>
 
       {thumbnails && images.length > 1 && (

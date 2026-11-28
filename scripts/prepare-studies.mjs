@@ -5,7 +5,8 @@ import sharp from "sharp";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const sets = [
-  { source: "theme-exploration", destination: "architecture", images: ["ocean", "desert", "polar", "clouds", "otherworlds"] }
+  { source: "theme-exploration", destination: "architecture", images: ["ocean", "desert", "polar", "clouds", "otherworlds"] },
+  { source: "worlds", destination: "worlds", images: ["01-canopy-wetlands", "02-cloud-escarpment", "03-tidal-reef"] }
 ];
 
 for (const set of sets) {

@@ -676,6 +676,26 @@ body:has(.personal-home) .site-footer {
   margin-bottom: 18px;
 }
 
+.study-breadcrumbs {
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.study-breadcrumbs > span {
+  color: var(--faint);
+}
+
+.study-generation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
 .study-collections {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

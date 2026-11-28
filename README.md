@@ -76,19 +76,24 @@ This is a Next.js app using server-side Notion fetching with Incremental Static 
 
 New published posts can appear on the Writing page automatically. New post detail pages under `/writing/[slug]` can also be generated after deployment, as long as the Notion page has `Status = Published` and a valid `Slug`. The homepage is a short personal introduction with a local image gallery and does not fetch Notion.
 
-## Homepage Gallery
+## Studies
 
-The homepage combines the selected Personal Letter layout with the original introduction: a Georgia serif role headline and system sans-serif paragraphs, using the intro and biography in `lib/site.ts`. It includes nine imagined garden scenes: three Japanese seasonal gardens, three space gardens, and three gardens with integrated technology.
+The homepage preserves the original introduction: a Georgia serif role headline and system sans-serif paragraphs, using the intro and biography in `lib/site.ts`. The gallery shows ten selected images without a visible section or collection label, with a See all link below the image to `/studies`. Studies also appears in the main navigation alongside Writing and Projects.
 
-The gallery supports horizontal scrolling, touch swipes, previous/next buttons, and the arrow, Home, and End keys when focused. It does not autoplay and respects reduced-motion preferences. Images have a fixed 2:1 frame and descriptive alternative text. Only the image counter and arrow buttons appear below the image; there are no visible names or credit lines. Only the first image is prioritized; the rest load lazily through Next.js Image.
+`/studies` introduces the visual work with a short description and lists Droids, Gardens, Orbit, Ocean, Desert, Polar, Clouds, Otherworlds, and Technology as peer collections. Each collection opens directly at `/studies/[collection]`, for example `/studies/droids`, with its own gallery and a selectable thumbnail sheet when multiple images exist. There is no Architecture umbrella or additional theme-filter layer. The previous `/studies/architecture` address redirects to `/studies`. Relics is not included, and empty collections are hidden.
 
-Image order and alternative text are in `lib/gardens.ts`. Original generated PNGs and prompts are saved in `design/2026-11-personal/`. WebP assets are in `public/gardens/`. To regenerate optimized web copies after adding originals, run:
+The Droids collection contains three speculative exploration concepts in jungle, lunar, and city environments. These are not claims of built hardware or validated capabilities. Original images and the complete prompts are saved in `design/2026-11-personal/droids/`; optimized WebP assets are in `public/studies/droids/`.
+
+Both galleries support horizontal scrolling, touch swipes, previous/next buttons, and the arrow, Home, and End keys when focused. They do not autoplay and respect reduced-motion preferences. Images have a fixed 2:1 frame and descriptive alternative text. The homepage caption has See all, the image counter, and arrows; collection pages show the collection/theme instead of See all. There are no image names or credit lines. Only the first image is prioritized; the rest load lazily through Next.js Image.
+
+Collection themes, image data, homepage selections, and new image alternative text are in `lib/studies.ts`. The original nine images and themes are in `lib/gardens.ts`. Add a theme to `collectionThemes` and images with that theme to introduce another collection; its archive entry and route use the same components. Original generated PNGs and prompts are saved in `design/2026-11-personal/`. WebP assets are in `public/gardens/` and the existing `public/studies/architecture/` asset directory (not a collection route). To regenerate optimized web copies after adding originals, run:
 
 ```bash
 node scripts/prepare-gallery.mjs
+node scripts/prepare-studies.mjs
 ```
 
-The repository is connected to Vercel. Publish source changes through the GitHub/Vercel deployment workflow; the production site is https://samuelc.xyz. Updating gallery images or layout requires a deployment, while Notion writing updates use ISR.
+The repository is connected to Vercel. Publish source changes through the GitHub/Vercel deployment workflow; the new production domain is https://www.samuel-cheng.com (https://samuel-cheng.com redirects to it). The existing https://samuelc.xyz domain is also attached to the project. Updating gallery images or layout requires a deployment, while Notion writing updates use ISR.
 
 ## Supported Notion Blocks
 

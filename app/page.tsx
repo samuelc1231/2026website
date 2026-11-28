@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { GardenGallery } from "@/components/GardenGallery";
+import { StudyGallery } from "@/components/StudyGallery";
 import { site } from "@/lib/site";
+import { homepageStudies } from "@/lib/studies";
 
 export default function HomePage() {
   return (
@@ -18,7 +19,9 @@ export default function HomePage() {
         <a href={`mailto:${site.email}`}>Email <span aria-hidden="true">&#8599;</span></a>
       </div>
 
-      <GardenGallery />
+      <div className="home-studies">
+        <StudyGallery images={homepageStudies} label="Selected" seeAllHref="/studies" />
+      </div>
 
       <footer className="personal-colophon">
         <span>{site.name}</span>
